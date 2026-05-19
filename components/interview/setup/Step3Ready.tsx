@@ -2,7 +2,7 @@
 // components/interview/setup/Step3Ready.tsx
 
 import { Check, User, Briefcase, Building2, FileText, Sparkles, Database, AlertCircle, ChevronLeft } from 'lucide-react';
-import type { SetupForm } from '@/lib/types';
+import type { InterviewData, SetupForm } from '@/lib/types';
 
 interface SummaryItem {
   icon: React.ReactNode;
@@ -16,7 +16,7 @@ interface Props {
   resumeFileName: string;
   hasJD: boolean;
   launchError: string;
-  onStart: () => Promise<void>;
+  onStart: () => Promise<InterviewData | null> | Promise<void>;
   onBack: () => void;
 }
 

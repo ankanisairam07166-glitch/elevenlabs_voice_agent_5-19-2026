@@ -174,7 +174,7 @@ export default function InterviewSetup({ onSetupComplete }: Props) {
 
   const {
     form, updateForm,
-    resumeFile, isExtractingName, handleResumeFile, removeResume, resumeError,
+    resumeFile, isParsingResume, handleResumeFile, removeResume, resumeError,
     generatedJD, editedJD, setEditedJD, isGeneratingJD, jdError, generateJD, finalJD,
     isLaunching, launchStage, launchError, handleStartInterview,
   } = useInterviewSetup(onSetupComplete);
@@ -239,7 +239,7 @@ export default function InterviewSetup({ onSetupComplete }: Props) {
               <Step1ResumeUpload
                 resumeFile={resumeFile}
                 candidateName={form.candidateName}
-                isExtractingName={isExtractingName}
+                isParsingResume={isParsingResume}
                 error={resumeError}
                 onFile={handleResumeFile}
                 onRemove={removeResume}
@@ -270,7 +270,7 @@ export default function InterviewSetup({ onSetupComplete }: Props) {
                 resumeFileName={resumeFile?.name ?? ''}
                 hasJD={!!finalJD.trim()}
                 launchError={launchError}
-                onStart={handleStartInterview}
+                onStart={async () => { await handleStartInterview(); }}
                 onBack={goBack}
               />
             )}

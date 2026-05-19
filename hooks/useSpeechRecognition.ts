@@ -68,7 +68,8 @@ export function useSpeechRecognition(): SpeechRecognitionHookReturn {
 
       for (let i = event.resultIndex; i < event.results.length; i++) {
         const result = event.results[i];
-        const part   = result[0].transcript;
+        // const part   = result[0].transcript;
+        const part = (result[0] as any).transcript as string;
         if ((result as unknown as { isFinal: boolean }).isFinal) {
           finalVal += part + ' ';
         } else {

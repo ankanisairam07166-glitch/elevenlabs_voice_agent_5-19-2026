@@ -40,7 +40,7 @@
 import { useState, useEffect } from 'react';
 import InterviewSession       from './InterviewSession';
 import InterviewSetup         from './InterviewSetup';
-import { InterviewComplete }  from './InterviewComplete';
+import { InterviewComplete }  from './interviewcomplete';
 import { loadInterviewData, clearInterviewData } from '@/lib/utils';
 import type { InterviewData } from '@/lib/types';
 

@@ -21,6 +21,7 @@
     "unpdf": "^1.6.2"
   },
   "devDependencies": {
+    "@types/dom-speech-recognition": "^0.0.11",
     "@types/node": "^20",
     "@types/react": "^18",
     "@types/react-dom": "^18",

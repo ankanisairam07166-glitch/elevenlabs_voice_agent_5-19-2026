@@ -1,6 +1,6 @@
 // lib/types.ts — Shared TypeScript interfaces for the AI Interview system
 
-import type { StartAvatarRequest } from '@heygen/streaming-avatar';
+// import type { StartAvatarRequest } from '@heygen/streaming-avatar';
 
 // ─── Interview Data ────────────────────────────────────────────────────────────
 export interface InterviewData {
@@ -15,6 +15,21 @@ export interface InterviewData {
   knowledgeBaseId: string | null;
   createdAt: string;
   integritySettings?: IntegritySettings;
+}
+
+// ADD this instead:
+// export type AvatarSessionConfig = Record<string, unknown>;
+
+export interface AvatarSessionConfig {
+  avatarName?:   string;
+  knowledgeId?:  string;
+  language?:     string;
+  quality?:      string;
+  voice?: {
+    rate?:    number;
+    emotion?: string;
+    model?:   string;
+  };
 }
 
 // ─── Setup Form ────────────────────────────────────────────────────────────────
@@ -123,10 +138,10 @@ export type LaunchStage = 'kb' | 'upload' | 'avatar';
 export type ConnectionQuality = 'good' | 'fair' | 'poor';
 
 // ─── Avatar Config Extended ────────────────────────────────────────────────────
-export interface AvatarSessionConfig extends StartAvatarRequest {
-  knowledgeId?: string;
-  prompt?: string;
-}
+// export interface AvatarSessionConfig extends StartAvatarRequest {
+//   knowledgeId?: string;
+//   prompt?: string;
+// }
 
 // ─── Speech Recognition ────────────────────────────────────────────────────────
 export interface SpeechRecognitionHookReturn {

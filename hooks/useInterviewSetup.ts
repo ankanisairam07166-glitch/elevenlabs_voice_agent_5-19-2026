@@ -475,7 +475,11 @@ export function useInterviewSetup(
         resumeFileName:  resumeFile?.name || '',
         knowledgeBaseId: null,
         createdAt:       new Date().toISOString(),
-        integritySettings: { ...DEFAULT_INTEGRITY_SETTINGS },
+        // integritySettings: { ...DEFAULT_INTEGRITY_SETTINGS },
+        integritySettings: {
+          ...DEFAULT_INTEGRITY_SETTINGS,
+          prohibitedObjects: [...DEFAULT_INTEGRITY_SETTINGS.prohibitedObjects],
+        },
       };
 
       saveInterviewData(interviewData);
